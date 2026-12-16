@@ -75,7 +75,7 @@ launched, adopted, state change (`→ needs-you (<question>)`), answered, droppe
 
 ## Digest (what /orc and `orc status` print)
 
-1. Numbered `⚑` items: needs-you, then blocked.
-2. One line per other thread: state, project/thread, PR, verified marker. `stale?` if `working` and older than 4h.
+1. Numbered `⚑` items: needs-you, then blocked, each with its inline thread link.
+2. One line per other thread: state, project, thread link (inline `t3-thread://` link, rendered by T3 as a chip), PR link, verified marker. `stale?` if `working` and older than 4h.
 3. Full blocks only for threads changed since the last digest.
 4. Footer with only the moves that fit now, e.g. `→ "1 yes" · "2 show" · "3 open" · "launch …" · "close"`.

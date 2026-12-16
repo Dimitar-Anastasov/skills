@@ -44,8 +44,10 @@ agent-config installs both skills from this repo (a proposal to the user, last s
 6. **Cross-machine:** read the other machine's board over ssh on demand. No sync.
 7. **Signals:** needs-you = sidebar ping + desktop `notify-send`; blocked = sidebar ping only; blocked past one
    retry becomes needs-you. Desktop notifications switchable per run (`notify:` in `run.md`) with a machine default.
-8. **Log, two parts:** `index.md` (navigation, regenerated) and `log.md` (append-only events, written by orc).
-   Plus `index.html`, a local self-contained page. Durable output on close goes to `NEXT.md` and each
+8. **Navigation is inline links in the orc thread.** T3 renders thread links (`t3-thread://…`) as clickable
+   chips in chat, so every digest line carries its thread link (plus PR link). That is the primary way into
+   a thread that can't be settled from the orc thread. Backup: `index.md` (regenerated) and `index.html`
+   (local page), and `log.md` (append-only events, written by orc). Durable output on close goes to `NEXT.md` and each
    worker's own `/close-session` handoff.
 9. **Hosted pages later.** v1 writes local HTML only. A private report hub is designed in its own thread
    ("Private HTML report hub", ALFA-Inbox); orc gets one `publish_to:` config line once it exists.
@@ -77,6 +79,6 @@ Auto-polling or timers; orc doing worker tasks itself; cost tracking (llm-ledger
 ## Open (check while building)
 
 - Do T3 thread links open from a local `index.html` (file://) or only inside T3? If not, the page shows
-  names as text and `index.md` stays the one-click entry.
+  names as text; the orc thread's inline links stay the primary entry either way.
 - Can a worker on the other machine ping an orchestrator thread here (`environmentId` via linked
   environments), or is cross-machine signalling board-only?

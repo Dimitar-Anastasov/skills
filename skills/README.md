@@ -42,6 +42,10 @@ These skills help you think through problems before writing code.
   npx skills@latest add mattpocock/skills/request-refactor-plan
   ```
 
+- **orc** — Orchestrate several T3 Code threads across projects or in one project: launch and adopt threads, one digest of done / decisions / blockers / needs-you / next, inline links into each thread. Contract in `orc/references/format.md`.
+
+- **orc-report** — Worker side of orc: write the thread's status to the orc board, ping the orchestrator when blocked or waiting on the user, desktop notification when the user is needed.
+
 ## Development
 
 These skills help you write, refactor, and fix code.

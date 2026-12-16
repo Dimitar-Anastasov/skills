@@ -73,12 +73,13 @@ Auto-polling or timers; orc doing worker tasks itself; cost tracking (llm-ledger
 
 1. Format spec (done with this doc).
 2. dojo handoff for the `orc` CLI (dojo `docs/work/2026-12-16-orc-cli-handoff.md`).
-3. `/orc-report` skill, then `/orc` skill, in this repo on a branch; PR pushed from the laptop; the user merges.
+3. `/orc-report` and `/orc` skills (in this PR); the user merges.
 4. Proposal to agent-config: install `orc` and `orc-report` from this repo on both machines.
 
-## Open (check while building)
+## Checks (2026-12-16)
 
-- Do T3 thread links open from a local `index.html` (file://) or only inside T3? If not, the page shows
-  names as text; the orc thread's inline links stay the primary entry either way.
-- Can a worker on the other machine ping an orchestrator thread here (`environmentId` via linked
-  environments), or is cross-machine signalling board-only?
+- T3 thread links do **not** open from a local `index.html`; a local file linked in the thread does open.
+  So `index.html` shows thread names as text, and the orc thread's inline links are the way into threads.
+- alfa is linked to ganbare (`t3_environment_links`: reachable, approval-required), so an orc on alfa can
+  launch and message threads on ganbare. The reverse link (ganbare → alfa) is not verified: a worker whose
+  ping fails falls back to the board file and says so.

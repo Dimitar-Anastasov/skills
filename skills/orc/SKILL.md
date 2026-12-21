@@ -59,12 +59,21 @@ Also when the user asks anything like "what's going on", and after a worker ping
 2. Log every state change you see since the last digest to `log.md`.
 3. Overlap check, single project or shared repos: `git diff --stat` per thread branch against the
    integration branch. Mention only files touched by two threads.
-4. Print the digest per format.md: numbered `⚑` items (needs-you, then blocked) with the question and the
-   thread link inline; one line per other thread with state, project, thread link, PR link, verified
+4. **Ready to merge.** For every board file whose `Where` has a PR marked `ready` (or a
+   `✔ ready to merge` ping), call `link_pull_request` with that PR's full URL in *this* thread, once per
+   PR (log `pr-linked` in `log.md`; skip PRs already linked, check with `list_thread_pull_requests`).
+   If T3 refuses a second link, say so in the digest and list the URL as plain text instead.
+5. Print the digest per format.md: numbered `⚑` items (needs-you, then blocked) with the question and the
+   thread link inline; then a `Ready to merge` section (below); one line per other thread with state, project, thread link, PR link, verified
    marker; full blocks only for threads that changed; then one footer line with only the moves that fit
    now (`→ "1 yes" · "2 show" · "3 open" · "launch …" · "close"`).
-5. Regenerate `index.md` and `index.html` in the run folder (thread names as text in the HTML: T3 thread
+6. Regenerate `index.md` and `index.html` in the run folder (thread names as text in the HTML: T3 thread
    links don't open from a page) and launch queued briefs if slots are free.
+
+**Ready to merge section.** One line per ready PR, in merge order: money, auth, personal data or
+migration PRs last and alone; otherwise lowest number first. Format: `1. <PR link> · <project>/<slot> · <CI state>`.
+Add the line "Merge one at a time; let CI on the base finish before the next." The user merges; never merge
+for them. Drop a PR once it shows `merged`.
 
 Keep it to one screen. Never paste full status blocks of unchanged threads.
 

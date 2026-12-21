@@ -66,9 +66,12 @@ Verified: what was checked (tests, build, manual) / what was not.
 |---|---|---|---|
 | working / idle / done | yes | no | no |
 | blocked | yes | yes, one line | no |
+| PR becomes ready | yes (`Where` has `PR <url> (ready)`) | yes, `✔ ready to merge · <project>/<slot>: <url>` | no |
 | needs-you | yes | yes, one line | yes |
 
 A `blocked` that survives the worker's one retry becomes `needs-you`.
+The orchestrator links every ready PR into its own thread (`link_pull_request`) and lists it under
+`Ready to merge` in the digest. Workers keep their own link too.
 Ping format: `⚑ <state> · <project>/<slot>: <one-line question or blocker>`.
 
 ## log.md
@@ -80,5 +83,7 @@ launched, adopted, state change (`→ needs-you (<question>)`), answered, droppe
 
 1. Numbered `⚑` items: needs-you, then blocked, each with its inline thread link.
 2. One line per other thread: state, project, thread link (inline `t3-thread://` link, rendered by T3 as a chip), PR link, verified marker. `stale?` if `working` and older than 4h.
-3. Full blocks only for threads changed since the last digest.
-4. Footer with only the moves that fit now, e.g. `→ "1 yes" · "2 show" · "3 open" · "launch …" · "close"`.
+3. `Ready to merge`: one numbered line per ready PR (link, project/slot, CI state), in merge order,
+   with the one-at-a-time reminder. Omitted when empty.
+4. Full blocks only for threads changed since the last digest.
+5. Footer with only the moves that fit now, e.g. `→ "1 yes" · "2 show" · "3 open" · "launch …" · "close"`.

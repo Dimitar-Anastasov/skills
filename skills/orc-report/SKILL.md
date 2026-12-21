@@ -50,6 +50,9 @@ Verified: what was checked (tests, build, manual) / what was not.
 ```
 
 Rules for the content:
+- `Where` carries the full PR URL (never just `#123`) as soon as a PR exists, and the PR state:
+  `draft`, `ready` (marked ready for review, or your brief says the user merges it) or `merged`.
+  Write it as `PR <url> (ready)`.
 - Refer to people's records by internal ID only. No names, emails, phones, addresses. No secrets.
 - "Needs you" is phrased so a one-word reply works ("approve adding `printed_at`? yes/no").
 - "Verified" never says done without saying what wasn't checked.
@@ -58,13 +61,18 @@ Rules for the content:
 
 | State | Ping the orc thread | Desktop notification |
 |---|---|---|
-| working, idle, done | no | no |
+| working, idle | no | no |
+| done | no, unless a PR just became `ready` (below) | no |
 | blocked | yes | no |
 | needs-you | yes | yes, unless the run says `notify: off` |
 
 **Ping**: `t3_thread_send` to the orc thread id (add `environmentId` if given), `mode: "queue"`, one line:
 `⚑ <state> · <project>/<slot>: <question or blocker>`. If the send fails (other machine not linked,
 access refused), skip it and say so in your reply: the board file still carries the status.
+
+**Ready to merge**: when your PR becomes `ready`, ping once, whatever your state:
+`✔ ready to merge · <project>/<slot>: <full PR url>`. The orchestrator links it in its own thread so the
+user merges from one place. Keep linking the PR in your own thread too; never merge it yourself.
 
 **Desktop**: read `notify:` from `<run>/run.md` (missing file or field = on), then:
 ```bash

@@ -41,6 +41,8 @@ read code, say so: findings from code alone are guesses about the experience.
 - End with the 3 changes worth doing first.
 
 ## 4. Standing rules from past reviews
+Read `~/.config/agents/facts/design-taste.md` too, if it exists: what this user keeps correcting.
+
 Flag these every time, whatever checklist you loaded:
 - **No box inside a box.** A card or panel with its own background and border, placed inside another card or
   panel, adds visual noise and blurs the hierarchy. Use one container and separate its contents with spacing,

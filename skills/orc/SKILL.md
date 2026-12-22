@@ -25,7 +25,7 @@ The user talks in plain language. Map what they say onto the verbs below; never 
    the Inbox project with "/orc start" plus the user's request carried over, give its link, and stop here.
 3. Create `~/Dev/tmp/orc/<YYYY-MM-DD>-<name>/` with `.keep` (one line: `orc run active: <name>`),
    `run.md` (header per format.md: mode, machine, orchestrator = this thread's link, `notify: on`,
-   started), `board/`, empty `log.md`.
+   started), `board/`, empty `log.md`. Two or more threads in one project: also an empty `findings.md`.
 
 ## launch
 
@@ -33,7 +33,9 @@ The user talks in plain language. Map what they say onto the verbs below; never 
    ```
    orc run: <run path> · slot: <slot> · orc: <this thread id> (<environmentId> if other machine)
    Run /orc-report when you stop or your state changes.
+   Read <run path>/findings.md before you explore the code, and add what you learn (format: orc references/format.md).
    ```
+   Leave out the findings line when the run has no `findings.md`.
 2. Pick the model per task: Sonnet for implementation and tests (default), Opus only for design, review
    or hard debugging, Haiku for search and mechanical edits. Always name it.
 3. Launching 3 or more at once: show the plan first ("3 threads: 2× Sonnet impl, 1× Haiku search. Go?").
@@ -101,6 +103,8 @@ one line. Don't print a table into the thread.
 
 ## close
 
+0. With a `findings.md`: propose which lines belong in the repo's docs, and write one line in `log.md` on whether it
+   helped (lines added, lines another thread used, lines that were wrong). The trial is judged on that.
 1. List threads not `done`; for each the user picks: drop, carry to `NEXT.md` (`next-md add '<section>'
    '<item>'`), or keep the run open (then stop here).
 2. Carry open `Next:` items the user wants kept to `NEXT.md` the same way.

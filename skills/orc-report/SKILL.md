@@ -22,6 +22,11 @@ Your launch or adopt message holds three things. Find them before writing anythi
 Missing any of them: ask the user once, in one line. Don't guess a path.
 The board lives on the machine you run on. If the folder is missing, create `<run>/board/`.
 
+## Findings
+
+If `<run>/findings.md` exists, read it before you explore the code. Add a line when you learn something another thread
+would otherwise have to find out again, with its proof. Rules: `findings.md` in the format file.
+
 ## When to write
 
 Write when you stop or your state changes. Not every turn.

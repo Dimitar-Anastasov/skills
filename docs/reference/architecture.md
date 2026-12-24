@@ -1,7 +1,7 @@
 ---
 type: reference
 title: Architecture (draft)
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 # Architecture (draft)
@@ -18,7 +18,7 @@ build step and no application code. Review this draft against the repo before re
 | `docs/` | This repo's own docs (see [docs/README.md](../README.md)). |
 
 `skills/` and `CLAUDE-SKILLS1/` are exempt from the docs check: their Markdown is the product.
-File trees of both are kept in [skills-index.md](skills-index.md) and [claude-skills1-index.md](claude-skills1-index.md).
+`skills/README.md` lists the main set; [claude-skills1-index.md](claude-skills1-index.md) is the file tree of the other.
 [dark-factory-agent-patterns.md](dark-factory-agent-patterns.md) is a research note on agent prompt patterns that
 draws on skills from this library.
 
@@ -34,5 +34,5 @@ Per `skills/write-a-skill/SKILL.md`:
 
 ## How skills are consumed
 
-`skills/README.md` documents installing a single skill with `npx skills@latest add <source>/<skill-name>`. Skills
-can also be copied by hand into an agent's skills folder; see [../runbooks/install-a-skill.md](../runbooks/install-a-skill.md).
+The user's machines get their skills from this repo through `agent-config`, which copies the ones it lists. Skills by
+other authors can be tried with `npx skills@latest add <source>/<skill-name>`; see [../runbooks/install-a-skill.md](../runbooks/install-a-skill.md).

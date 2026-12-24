@@ -1,4 +1,4 @@
-xp# Agent Skills
+# Agent Skills
 
 A collection of agent skills that extend capabilities across planning, development, and tooling.
 
@@ -80,7 +80,11 @@ These skills help you write, refactor, and fix code.
   npx skills@latest add mattpocock/skills/scaffold-exercises
   ```
 
+- **ux-review** — Review the UX of an existing screen, flow, store or tool: usability, friction, trust, and conversion for shops. Checklists in `ux-review/references/`.
+
 ## Tooling & Setup
+
+- **n8n-workflow-builder-team** — Build complex n8n workflows (5+ nodes) with a coordinated agent team: Architect, Researcher, Validator.
 
 - **setup-pre-commit** — Set up Husky pre-commit hooks with lint-staged, Prettier, type checking, and tests.
 

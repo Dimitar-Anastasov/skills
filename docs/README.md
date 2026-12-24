@@ -4,7 +4,6 @@ What this repo is: a library of agent skills (see [skills/README.md](../skills/R
 
 ## Reference
 - [Architecture (draft)](reference/architecture.md): repo layout, anatomy of a skill, how skills are consumed
-- [skills/ file tree](reference/skills-index.md): index of the main skill set
 - [CLAUDE-SKILLS1/ file tree](reference/claude-skills1-index.md): index of the second collection
 - [Dark Factory agent patterns](reference/dark-factory-agent-patterns.md): research note on agent prompt patterns
 

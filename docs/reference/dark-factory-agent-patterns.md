@@ -1,13 +1,13 @@
 ---
 type: reference
 title: Dark Factory v0 agent pattern reference
-updated: 2026-06-24
+updated: 2026-12-25
 ---
 
 # Dark Factory v0 — Agent Pattern Reference
 
 > Derived from: Venture OS context, Component 2 brief, Spouse/Couch canvas  
-> + `Rumi-Shamz/skilled` repo patterns: N8N agent team, UX skills, TDD, design-an-interface, ai-agent-ux-review, grill-me, ubiquitous-language  
+> + patterns from the `Rumi-Shamz/skills` repo (originally `Rumi-Shamz/skilled`, now archived): N8N agent team, UX skills, TDD, design-an-interface, ai-agent-ux-review, grill-me, ubiquitous-language  
 > Source of truth for prompt engineering in next session.
 
 ---
@@ -44,6 +44,9 @@ Input: Building Package
 ```
 
 ### Requirements Clarification (grill-me pattern)
+The `grill-me` skill runs only when the user asks for it (`disable-model-invocation: true`), so an agent can't start it.
+The Orchestrator prompt has to contain these questions itself.
+
 Before any dispatch, resolve every open branch. For each question, provide a recommended answer — do not leave ambiguity for downstream agents to discover. Mandatory questions:
 - What is explicitly OUT of MVP scope?
 - Which success criterion is primary?
@@ -524,7 +527,7 @@ Fix: ...
 
 | Repo skill | Agent(s) it powers | How |
 |---|---|---|
-| `grill-me` | Orchestrator | Requirements clarification before any dispatch |
+| `grill-me` (runs only on request) | Orchestrator | Requirements clarification before any dispatch; copy the pattern into the prompt |
 | `N8N agent team` (Architect/Researcher/Validator pattern) | Orchestrator | Dispatch protocol + iterative validation loop shape |
 | `design-an-interface` (design-it-twice) | Architect | Produce 2 contract shapes per domain, compare, commit |
 | `improve-codebase-architecture` (deep modules) | Architect + Reviewer | Interface depth test |

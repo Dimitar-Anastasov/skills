@@ -1,7 +1,7 @@
 # skills: a library of agent skills written as Markdown. Docs map: [docs/README.md](docs/README.md)
 
 ## Rules
-- `skills/` and `CLAUDE-SKILLS1/` are the product: don't add docs front matter to files inside them or move them.
+- `skills/` is the product: don't add docs front matter to files inside it or move them.
 - New skills follow `skills/write-a-skill/SKILL.md` (front matter `name` + `description`); see [docs/runbooks/add-a-skill.md](docs/runbooks/add-a-skill.md).
 
 ## Verify

@@ -4,7 +4,6 @@ What this repo is: a library of agent skills (see [skills/README.md](../skills/R
 
 ## Reference
 - [Architecture (draft)](reference/architecture.md): repo layout, anatomy of a skill, how skills are consumed
-- [CLAUDE-SKILLS1/ file tree](reference/claude-skills1-index.md): index of the second collection
 - [Dark Factory agent patterns](reference/dark-factory-agent-patterns.md): research note on agent prompt patterns
 
 ## Decisions
@@ -21,4 +20,3 @@ the Friday sweep folds lasting facts into Reference or a decision and deletes it
 ## Exempt
 Folders whose Markdown is the product, skipped by the docs check:
 - `skills/`: the skills themselves
-- `CLAUDE-SKILLS1/`: a collection of skills

@@ -14,11 +14,10 @@ build step and no application code. Review this draft against the repo before re
 | Path | What it holds |
 |---|---|
 | `skills/` | The main skill set. One folder per skill, each with a `SKILL.md`. Has its own `README.md` listing the skills with install commands, and a `LICENSE`. |
-| `CLAUDE-SKILLS1/` | A separate collection of skills: an N8N agent-team skill, a learn-anything skill, and a larger "Skills Collection" with topic folders. |
 | `docs/` | This repo's own docs (see [docs/README.md](../README.md)). |
 
-`skills/` and `CLAUDE-SKILLS1/` are exempt from the docs check: their Markdown is the product.
-`skills/README.md` lists the main set; [claude-skills1-index.md](claude-skills1-index.md) is the file tree of the other.
+`skills/` is exempt from the docs check: its Markdown is the product.
+`skills/README.md` lists the set.
 [dark-factory-agent-patterns.md](dark-factory-agent-patterns.md) is a research note on agent prompt patterns that
 draws on skills from this library.
 
